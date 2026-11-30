@@ -638,16 +638,14 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 </style>
 <style>
 textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(--surface);border:2px solid var(--field-line);border-radius:12px;padding:12px 14px;resize:vertical;box-sizing:border-box}
-.jw{max-width:860px;margin:0 auto;padding:26px clamp(16px,5vw,64px) 0}
+.jw{max-width:860px;margin:0 auto;padding:26px clamp(16px,5vw,64px) 44px}
 .jw h1{font:800 clamp(32px,5vw,50px)/1.06 'Bricolage Grotesque',sans-serif;color:#0D3F3B;margin:0 0 12px;letter-spacing:-.02em}
 .jw h2{font:800 1.35rem 'Bricolage Grotesque',sans-serif;color:#0D3F3B;margin:28px 0 10px}
 .jw p{line-height:1.6;font-size:16px;margin:0 0 10px}
 .jw ul{padding-left:22px;line-height:1.7;font-size:16px;margin:0}
 .jw .lead{font-size:18px;line-height:1.55;color:#1d2b29;margin:0 0 18px}
 .jw .card{background:#E9F7F3;border:1px solid #9ED7CD;border-radius:18px;padding:18px 20px;margin-top:18px}
-#apply{width:100%;max-width:none;box-sizing:border-box;margin-top:24px;padding:0 max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px))}
-@media (min-width:700px){#apply{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
-#apply iframe{display:block;width:100%;max-width:none}
+.jw .form{margin-top:24px}
 .hire-mini{max-width:1100px;margin:0 auto;padding:30px clamp(16px,5vw,64px) 10px}
 .hire-card{background:#E9F7F3;border:1px solid #9ED7CD;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .hire-card h2{font:800 1.5rem 'Bricolage Grotesque',sans-serif;color:#0D3F3B;margin:0 0 6px}
@@ -672,8 +670,7 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   </div>
 </header>
 
-<main>
-<div class="jw">
+<main class="jw">
 <nav class="crumb" aria-label="Breadcrumb" style="font-size:14px;color:#4A6B67;margin:0 0 12px"><a href="/" style="color:#0D5450">Home</a> &rsaquo; Join our squad</nav>
 <h1>Join our squad</h1>
 <p class="lead">DMV Setup Squad is a small squad, not a big company. We are building an on-call team of 10 to 12 workers for packing, moving help, furniture assembly, TV mounting, and office and event setup in Washington DC, Maryland, and Virginia.</p>
@@ -690,11 +687,29 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 <li>Friendly with customers</li>
 </ul>
 <div class="card"><p><strong>Apply below.</strong> We reply as fast as we can.</p></div>
-</div>
 
-<div id="apply">
-  <iframe aria-label='DMV Setup Squad - Join Our Squad' frameborder="0" style="height:900px;width:100%;border:none;" src='https://forms.zohopublic.com/infodmvs1/form/DMVSetupSquadJoinOurSquad/formperma/V0qmg3ZcwbD-pKRWU1ALrAgLvDxL4HBPlfw4HvtoQAs'></iframe>
-</div>
+<form class="form" id="apply" novalidate>
+  <div class="fields">
+    <div class="two">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
+    </div>
+    <div class="two">
+      <label><span>Email</span><input name="email" type="email" inputmode="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label><span>ZIP code or city</span><input name="location" autocomplete="postal-code" required placeholder="e.g. 20001"></label>
+    </div>
+    <label><span>When are you available?</span>
+      <select name="availability" required>
+        <option value="">Choose one</option>
+        <option>Mornings</option><option>Evenings</option><option>Weekends</option><option>Any time</option>
+      </select>
+    </label>
+    <label><span>Tell us about yourself and past work</span><textarea name="about" rows="4" required placeholder="Past work, experience, and anything we should know"></textarea></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn btn-main" type="submit">Send application</button>
+  </div>
+  <p class="thanks" id="thanks" role="status" hidden>Thank you! We will reply as fast as we can.</p>
+</form>
 </main>
 
 <footer class="nfoot">
@@ -716,4 +731,36 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   <a class="btn btn-line" href="tel:+12025053133"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
   <a class="btn btn-main" href="/#contact">Get a quote</a>
 </nav>
+<script>
+(function(){
+  var f=document.getElementById('apply'), err=document.getElementById('err'), th=document.getElementById('thanks');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.elements.name.value.trim(), phone=f.elements.phone.value.replace(/\D/g,''), email=f.elements.email.value.trim();
+    var msgs=[];
+    if(!name) msgs.push('Please add your name.');
+    if(phone.length<10) msgs.push('Please add a 10-digit phone number.');
+    if(!email || !/^\S+@\S+\.\S+$/.test(email)) msgs.push('Please check your email address.');
+    if(!f.elements.location.value.trim()) msgs.push('Please add your ZIP code or city.');
+    if(!f.elements.availability.value) msgs.push('Please choose when you are available.');
+    if(!f.elements.about.value.trim()) msgs.push('Please tell us about yourself and past work.');
+    if(msgs.length){err.textContent=msgs.join(' ');err.hidden=false;th.hidden=true;return;}
+    err.hidden=true;
+    var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent='Sending...';
+    fetch('/api/hiring',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:name,
+        phone:f.elements.phone.value.trim(),
+        email:email,
+        location:f.elements.location.value.trim(),
+        availability:f.elements.availability.value,
+        about:f.elements.about.value.trim()
+      })})
+      .then(function(r){ if(!r.ok) throw new Error('fail'); return r.json().catch(function(){return {};}); })
+      .then(function(){ f.reset(); th.hidden=false; })
+      .catch(function(){ err.textContent='Sorry, it did not send. Please call (202) 505-3133.'; err.hidden=false; })
+      .then(function(){ btn.disabled=false; btn.textContent='Send application'; });
+  });
+})();
+</script>
 </body></html>

@@ -578,7 +578,7 @@ footer .in{display:grid;gap:14px;padding-block:22px}
 @media(max-width:380px){.n-b2{font-size:14px}}
 
 /* ===== quote section (centered) ===== */
-section.home-contact .in{display:block;max-width:680px;padding-top:clamp(30px,5vw,52px);padding-bottom:0}
+section.home-contact .in{display:block;max-width:680px;padding-block:clamp(30px,5vw,52px)}
 section.home-contact .in>div:first-child{text-align:center}
 section.home-contact h2{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1}
 section.home-contact .lead{margin:10px auto 0;max-width:30em}
@@ -589,9 +589,7 @@ section.home-contact .lead{margin:10px auto 0;max-width:30em}
 .qa-btns .btn-line{flex:1 1 0}
 .qa-or{display:flex;align-items:center;gap:12px;margin:22px 0 4px;color:var(--muted);font-size:.95rem}
 .qa-or:before,.qa-or:after{content:"";flex:1;height:1px;background:#D9D3C6}
-section.home-contact #callback{width:100%;max-width:none;box-sizing:border-box;margin-top:12px;padding:0 max(16px,env(safe-area-inset-right,0px)) clamp(30px,5vw,52px) max(16px,env(safe-area-inset-left,0px));scroll-margin-top:84px}
-@media (min-width:700px){section.home-contact #callback{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
-section.home-contact #callback iframe{display:block;width:100%;max-width:none}
+section.home-contact form.form{margin-top:12px}
 @media (min-width:600px){.qa-btns .btn-main{flex:1.6 1 0}}
 /* ===== header phone number (visible on phones too) ===== */
 @media (max-width:900px){.top .btn{padding:8px 12px;min-height:42px;font-size:.95rem;gap:6px}.top .btn svg{width:18px;height:18px}}
@@ -615,7 +613,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
 .svc-list b{font-family:var(--display);color:var(--head)}
 .svc-list span{color:var(--muted)}
 @media(max-width:640px){.svc-list li{grid-template-columns:1fr;gap:1px;padding:10px 0}}
-#top,#services,#how,#faq,#contact,#callback{scroll-margin-top:84px}
+#top,#services,#how,#faq,#contact{scroll-margin-top:84px}
 .n-svc .n-blk h2{font:800 1.35rem var(--display);color:var(--head);margin:0}
 .n-svc{margin-bottom:10px}
 
@@ -650,8 +648,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   .head{margin-bottom:8px}
   .head h2{font-size:1.2rem}
   .head h2::after{margin-top:6px;height:3px}
-  section.home-contact .in{padding-top:16px;padding-bottom:0;gap:10px}
-  section.home-contact #callback{padding-bottom:16px}
+  .home-contact .in{padding-block:16px;gap:10px}
   .home-contact .lead{font-size:.95rem}
   .qa-btns{margin-top:10px}
   .qa-or{margin:12px 0 0}
@@ -852,9 +849,29 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         <p class="sub">Open 24/7.</p>
         <p class="qa-or"><span>or send a request below</span></p>
       </div>
-    </div>
-    <div id="callback">
-      <iframe aria-label='DMV Setup Squad - Get a Quote' frameborder="0" style="height:900px;width:100%;border:none;" src='https://forms.zohopublic.com/infodmvs1/form/DMVSetupSquadGetaQuote/formperma/EZPFlPQGMcsMQsDEh8yDHvvDyrJ3NYT4ZE3KtCL6-C4'></iframe>
+      <form class="form" id="callback" novalidate>
+        <div class="fields">
+          <div class="two">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
+          </div>
+          <div class="two">
+            <label><span>Email <small>(optional)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label><span>ZIP code or city <small>(optional)</small></span><input name="location" autocomplete="postal-code" placeholder="e.g. 20001"></label>
+          </div>
+          <label><span>What do you need? <small>(optional)</small></span>
+              <select name="service">
+                <option value="">Choose a service</option>
+                <option>Moving help</option><option>Packing</option><option>Furniture assembly</option><option>TV mounting</option><option>Office or event setup</option><option>More than one service</option>
+              </select>
+            </label>
+          <label><span>Preferred date <small>(optional)</small></span><input name="date" type="date"></label>
+          <label><span>Message <small>(optional)</small></span><textarea name="note" rows="3" placeholder="Size of home or event, how many items, access, anything we should know"></textarea></label>
+          <p class="err" id="err" role="alert" hidden></p>
+          <button class="btn btn-main" type="submit">Send request</button>
+        </div>
+        <p class="thanks" id="thanks" role="status" hidden>Thank you! We will contact you soon.</p>
+      </form>
     </div>
   </section>
 
@@ -907,6 +924,54 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   if (map[location.hash]) location.replace(map[location.hash]);
 })();
 (function(){
+  /* form */
+  function mapSvc(v){var m={'Office move':'Moving help','Trade-show booth':'Office or event setup','Event setup':'Office or event setup','Office furniture assembly':'Furniture assembly'};return m[v]||v;}
+  var f=document.getElementById('callback'), err=document.getElementById('err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null, msgs=[], email=f.elements.email.value.trim();
+    function check(el,bad,msg){el.setAttribute('aria-invalid',bad?'true':'false');if(bad){msgs.push(msg);if(!first)first=el;}}
+    check(f.elements.name,f.elements.name.value.trim()==='','Please add your name.');
+    check(f.elements.phone,f.elements.phone.value.replace(/\D/g,'').length<10,'Please add a 10-digit phone number.');
+    check(f.elements.email,email!==''&&!/^\S+@\S+\.\S+$/.test(email),'Please check your email address.');
+    if(first){err.textContent=msgs.join(' ');err.hidden=false;first.focus();document.getElementById('thanks').hidden=true;return;}
+    err.hidden=true;
+    var btn=f.querySelector('button[type="submit"]'), th=document.getElementById('thanks');
+    btn.disabled=true; btn.textContent='Sending...';
+    fetch('/api/quote',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:f.elements.name.value.trim(),
+        phone:f.elements.phone.value.trim(),
+        email:email,
+        service:f.elements.service.value,
+        location:f.elements.location.value.trim(),
+        date:f.elements.date.value,
+        note:f.elements.note.value.trim()
+      })
+    })
+      .then(function(r){
+        if(!r.ok) throw new Error('fail');
+        return r.json().catch(function(){return {};});
+      })
+      .then(function(j){
+        if(j){f.reset();th.firstChild.nodeValue='Thank you! We will contact you soon.';th.hidden=false;window.location.href='/thank-you';}
+        else{throw new Error('fail');}
+      })
+      .catch(function(){err.textContent='Sorry, it did not send. Please call (202) 505-3133.';err.hidden=false;})
+      .then(function(){btn.disabled=false;btn.textContent='Send request';});
+  });
+
+  /* service qlinks preselect */
+  document.querySelectorAll('[data-service]').forEach(function(a){
+    if(!a.hasAttribute('data-nav-contact')){
+      a.addEventListener('click',function(){
+        var sel=document.getElementById('callback');
+        if(sel) sel.elements.service.value=mapSvc(a.getAttribute('data-service'));
+      });
+    }
+  });
+
   /* copy buttons */
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click',function(){
