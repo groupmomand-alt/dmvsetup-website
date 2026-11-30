@@ -155,17 +155,23 @@ footer .meta b{color:#fff}
 .copy{font:600 .88rem var(--body);background:var(--surface);color:var(--head);border:2px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
 
 /* form */
-.form{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,30px)}
+.form{background:#fff;border:0;border-top:4px solid var(--accent);border-radius:22px;box-shadow:0 18px 44px var(--shadow);padding:22px;max-width:100%;min-width:0}
 .form h2{font-size:clamp(1.4rem,3vw,1.9rem)}
 .form>p{color:var(--muted);margin-top:8px;font-size:.95rem}
-.fields{display:grid;gap:14px;margin-top:18px}
-@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
-.two{display:grid;gap:14px}
-label,.lbl-t{display:grid;gap:6px;font-weight:700;color:var(--head);font-size:.95rem}
-label small,.lbl-t small{font-weight:400;color:var(--muted)}
-input,select{width:100%;font:500 1rem var(--body);color:var(--text);background:var(--surface);border:2px solid var(--field-line);border-radius:12px;padding:12px 14px;min-height:50px}
-input:focus,select:focus{border-color:var(--head);outline:none}
-input[aria-invalid="true"]{border-color:var(--error)}
+.fields{display:grid;gap:16px;margin-top:4px;min-width:0}
+.two{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.form label{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%;font-weight:500;color:var(--text);text-transform:none;letter-spacing:0}
+.form .flabel{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--head);line-height:1.3}
+.form .req{color:var(--error);letter-spacing:0}
+.form .flabel small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);font-size:13px}
+.form input,.form select,.form textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;font:500 16px var(--body);color:var(--text);background:#F4F7F6;border:1px solid #D5E2DE;border-radius:14px;padding:14px 16px;min-height:54px}
+.form textarea{min-height:120px;resize:vertical}
+.form select{appearance:none;-webkit-appearance:none;background-color:#F4F7F6;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path fill='none' stroke='%230D5450' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2.5 5.2 7 9.2 11.5 5.2'/></svg>");background-repeat:no-repeat;background-position:right 16px center;background-size:14px;padding-right:44px}
+.form input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left;min-height:54px}
+.form input[type=date]::-webkit-date-and-time-value{text-align:left}
+.form input[type=date]::-webkit-datetime-edit{display:inline-block;padding:0;text-align:left}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--head);outline:none}
+.form input[aria-invalid="true"],.form select[aria-invalid="true"],.form textarea[aria-invalid="true"]{border-color:var(--error)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;margin-bottom:8px}
 .reply{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -176,7 +182,7 @@ legend{padding:0;margin-bottom:8px}
 .reply input:checked+span{border-color:var(--head);background:var(--tint);color:var(--head);box-shadow:inset 0 0 0 1px var(--head)}
 .reply input:focus-visible+span{outline:3px solid var(--text);outline-offset:2px}
 .err{color:var(--error);font-weight:600;font-size:.9rem}
-.form .btn{width:100%;margin-top:4px}
+.form .btn{width:100%;margin-top:6px;min-height:54px;border-radius:14px}
 .privacy{font-size:.86rem;color:var(--muted);margin-top:10px}
 .thanks{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px 14px;color:var(--head);font-weight:600}
 .thanks span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
@@ -638,16 +644,14 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 </style>
 <style>
 textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(--surface);border:2px solid var(--field-line);border-radius:12px;padding:12px 14px;resize:vertical;box-sizing:border-box}
-.jw{max-width:860px;margin:0 auto;padding:26px clamp(16px,5vw,64px) 0}
+.jw{max-width:860px;margin:0 auto;padding:26px clamp(16px,5vw,64px) 44px}
 .jw h1{font:800 clamp(32px,5vw,50px)/1.06 'Bricolage Grotesque',sans-serif;color:#0D3F3B;margin:0 0 12px;letter-spacing:-.02em}
 .jw h2{font:800 1.35rem 'Bricolage Grotesque',sans-serif;color:#0D3F3B;margin:28px 0 10px}
 .jw p{line-height:1.6;font-size:16px;margin:0 0 10px}
 .jw ul{padding-left:22px;line-height:1.7;font-size:16px;margin:0}
 .jw .lead{font-size:18px;line-height:1.55;color:#1d2b29;margin:0 0 18px}
 .jw .card{background:#E9F7F3;border:1px solid #9ED7CD;border-radius:18px;padding:18px 20px;margin-top:18px}
-#apply{width:100%;max-width:none;box-sizing:border-box;margin-top:24px;padding:0 max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px))}
-@media (min-width:700px){#apply{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
-#apply iframe{display:block;width:100%;max-width:none}
+.jw .form{margin-top:24px}
 .hire-mini{max-width:1100px;margin:0 auto;padding:30px clamp(16px,5vw,64px) 10px}
 .hire-card{background:#E9F7F3;border:1px solid #9ED7CD;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .hire-card h2{font:800 1.5rem 'Bricolage Grotesque',sans-serif;color:#0D3F3B;margin:0 0 6px}
@@ -672,8 +676,7 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   </div>
 </header>
 
-<main>
-<div class="jw">
+<main class="jw">
 <nav class="crumb" aria-label="Breadcrumb" style="font-size:14px;color:#4A6B67;margin:0 0 12px"><a href="/" style="color:#0D5450">Home</a> &rsaquo; Join our squad</nav>
 <h1>Join our squad</h1>
 <p class="lead">DMV Setup Squad is a small squad, not a big company. We are building an on-call team of 10 to 12 workers for packing, moving help, furniture assembly, TV mounting, and office and event setup in Washington DC, Maryland, and Virginia.</p>
@@ -690,11 +693,29 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 <li>Friendly with customers</li>
 </ul>
 <div class="card"><p><strong>Apply below.</strong> We reply as fast as we can.</p></div>
-</div>
 
-<div id="apply">
-  <iframe aria-label='DMV Setup Squad - Join Our Squad' frameborder="0" style="height:900px;width:100%;border:none;" src='https://forms.zohopublic.com/infodmvs1/form/DMVSetupSquadJoinOurSquad/formperma/V0qmg3ZcwbD-pKRWU1ALrAgLvDxL4HBPlfw4HvtoQAs'></iframe>
-</div>
+<form class="form" id="apply" novalidate>
+  <div class="fields">
+    <div class="two">
+      <label><span class="flabel">Your name <span class="req">*</span></span><input name="name" autocomplete="name" required></label>
+      <label><span class="flabel">Phone number <span class="req">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
+    </div>
+    <div class="two">
+      <label><span class="flabel">Email <span class="req">*</span></span><input name="email" type="email" inputmode="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label><span class="flabel">ZIP code or city <span class="req">*</span></span><input name="location" autocomplete="postal-code" required placeholder="e.g. 20001"></label>
+    </div>
+    <label><span class="flabel">When are you available? <span class="req">*</span></span>
+      <select name="availability" required>
+        <option value="">Choose one</option>
+        <option>Mornings</option><option>Evenings</option><option>Weekends</option><option>Any time</option>
+      </select>
+    </label>
+    <label><span class="flabel">Tell us about yourself and past work <span class="req">*</span></span><textarea name="about" rows="4" required placeholder="Past work, experience, and anything we should know"></textarea></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn btn-main" type="submit">Send application</button>
+  </div>
+  <p class="thanks" id="thanks" role="status" hidden>Thank you! We will reply as fast as we can.</p>
+</form>
 </main>
 
 <footer class="nfoot">
@@ -716,4 +737,36 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   <a class="btn btn-line" href="tel:+12025053133"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
   <a class="btn btn-main" href="/#contact">Get a quote</a>
 </nav>
+<script>
+(function(){
+  var f=document.getElementById('apply'), err=document.getElementById('err'), th=document.getElementById('thanks');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.elements.name.value.trim(), phone=f.elements.phone.value.replace(/\D/g,''), email=f.elements.email.value.trim();
+    var msgs=[];
+    if(!name) msgs.push('Please add your name.');
+    if(phone.length<10) msgs.push('Please add a 10-digit phone number.');
+    if(!email || !/^\S+@\S+\.\S+$/.test(email)) msgs.push('Please check your email address.');
+    if(!f.elements.location.value.trim()) msgs.push('Please add your ZIP code or city.');
+    if(!f.elements.availability.value) msgs.push('Please choose when you are available.');
+    if(!f.elements.about.value.trim()) msgs.push('Please tell us about yourself and past work.');
+    if(msgs.length){err.textContent=msgs.join(' ');err.hidden=false;th.hidden=true;return;}
+    err.hidden=true;
+    var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; btn.textContent='Sending...';
+    fetch('/api/hiring',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:name,
+        phone:f.elements.phone.value.trim(),
+        email:email,
+        location:f.elements.location.value.trim(),
+        availability:f.elements.availability.value,
+        about:f.elements.about.value.trim()
+      })})
+      .then(function(r){ if(!r.ok) throw new Error('fail'); return r.json().catch(function(){return {};}); })
+      .then(function(){ f.reset(); th.hidden=false; })
+      .catch(function(){ err.textContent='Sorry, it did not send. Please call (202) 505-3133.'; err.hidden=false; })
+      .then(function(){ btn.disabled=false; btn.textContent='Send application'; });
+  });
+})();
+</script>
 </body></html>
