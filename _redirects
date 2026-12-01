@@ -1,5 +1,5 @@
-/commercial /  301
-/commercial/ /  301
+/commercial /event-setup  301
+/commercial/ /event-setup  301
 /contact /#contact  301
 /contact/ /#contact  301
 /book /#contact  301
@@ -10,3 +10,16 @@
 /faq/ /#faq  301
 /event-setup-washington-dc /#services  301
 /event-setup-washington-dc/ /#services  301
+
+# one canonical URL, no trailing slash
+/packing/ /packing  301
+/moving/ /moving  301
+/furniture-assembly/ /furniture-assembly  301
+/tv-mounting/ /tv-mounting  301
+/event-setup/ /event-setup  301
+/handyman/ /handyman  301
+/services/ /services  301
+/hiring/ /hiring  301
+/thank-you/ /thank-you  301
+/terms/ /terms  301
+/privacy/ /privacy  301
