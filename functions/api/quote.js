@@ -7,6 +7,7 @@ const SERVICE = {
   "Moving help": "Moving help",
   Packing: "Other",
   "Furniture assembly": "Furniture assembly",
+  "Backyard & outdoor assembly": "Other",
   "TV mounting": "TV mounting",
   "Office or event setup": "Event setup / teardown",
   "More than one service": "Other",
