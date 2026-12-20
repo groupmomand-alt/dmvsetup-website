@@ -507,7 +507,9 @@ footer .in{display:grid;gap:14px;padding-block:22px}
 .n-h1{font:800 clamp(34px,5vw,62px)/1.05 Bricolage Grotesque,sans-serif;letter-spacing:-.02em;margin:18px 0 14px;color:#0D3F3B}
 .n-h1 em{font-style:normal;color:#1F8F82;white-space:nowrap}.n-h1 b{display:block;color:#E4654F;white-space:nowrap}
 .n-lead{font:800 clamp(19px,2.3vw,25px)/1.25 Bricolage Grotesque,sans-serif;color:#0D3F3B}
-.n-price{margin:10px 0 0;font-weight:700;font-size:1.05rem;line-height:1.35;color:#0D5450;max-width:28em}
+.n-price-block{margin:10px 0 0;max-width:28em}
+.n-price{margin:0;font-weight:700;font-size:.9rem;line-height:1.35;color:#0D5450}
+.n-fees{margin:3px 0 0;font-weight:600;font-size:.8rem;line-height:1.3;color:var(--muted)}
 .n-chk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-weight:700;font-size:16px;color:#2B4743}.n-chk span{display:flex;align-items:center;gap:6px;white-space:nowrap}.n-chk svg{color:#1F8F82;flex:none}
 .n-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .n-b1,.n-b2{padding:15px 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}.n-b1{background:#0D5450;color:#fff;box-shadow:0 10px 24px rgba(13,84,80,.25)}.n-b2{border:2px solid #0D5450;color:#0D5450}
@@ -595,7 +597,9 @@ footer .in{display:grid;gap:14px;padding-block:22px}
 .n-in{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"pill pill" "h1 h1" "vis lead" "vis chk" "price price" "btns btns";gap:0 14px}
 .n-txt{display:contents}.n-pill{grid-area:pill;justify-self:start}.n-h1{grid-area:h1;margin:14px 0 14px}
 .n-lead{grid-area:lead;align-self:end;font-size:18px}.n-cm{grid-area:chk;margin-top:8px;align-self:start;justify-content:space-between;gap:8px}.n-chk{flex-direction:column;gap:5px;font-size:15px}.n-sqi{height:44px}
-.n-price{grid-area:price;margin-top:12px;font-size:.98rem}
+.n-price-block{grid-area:price;margin-top:12px}
+.n-price{font-size:.9rem}
+.n-fees{font-size:.8rem}
 .n-vis{grid-area:vis;align-self:center}.n-vis img{width:104px}.n-vis:before{width:130%}
 .n-btns{grid-area:btns;margin-top:20px}.n-b1,.n-b2{flex:1;text-align:center;padding:14px 10px;font-size:16px}
 .n-svc{margin-top:-58px;padding:0 16px}.n-sg{grid-template-columns:1fr;gap:12px}
@@ -671,7 +675,9 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   .n-hero{padding:12px 14px 14px}
   .n-h1{margin:8px 0 4px;font-size:1.85rem}
   .n-lead{font-size:16px}
-  .n-price{margin-top:10px;font-size:.95rem}
+  .n-price-block{margin-top:10px}
+  .n-price{font-size:.9rem}
+  .n-fees{font-size:.8rem}
   .n-pill{font-size:12.5px;padding:5px 10px;line-height:1.25}
   .n-cm{margin-top:4px}
   .n-btns{margin-top:12px}
@@ -699,7 +705,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   html.motion .n-hero .n-pill,
   html.motion .n-hero .n-h1,
   html.motion .n-hero .n-lead,
-  html.motion .n-hero .n-price,
+  html.motion .n-hero .n-price-block,
   html.motion .n-hero .n-cm,
   html.motion .n-hero .n-btns,
   html.motion .n-svc h2,
@@ -715,7 +721,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   html.motion .n-hero.ready .n-pill,
   html.motion .n-hero.ready .n-h1,
   html.motion .n-hero.ready .n-lead,
-  html.motion .n-hero.ready .n-price,
+  html.motion .n-hero.ready .n-price-block,
   html.motion .n-hero.ready .n-cm,
   html.motion .n-hero.ready .n-btns,
   html.motion .n-svc h2.is-in,
@@ -731,7 +737,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   }
   html.motion .n-hero.ready .n-h1{transition-delay:.07s}
   html.motion .n-hero.ready .n-lead{transition-delay:.13s}
-  html.motion .n-hero.ready .n-price{transition-delay:.16s}
+  html.motion .n-hero.ready .n-price-block{transition-delay:.16s}
   html.motion .n-hero.ready .n-cm{transition-delay:.18s}
   html.motion .n-hero.ready .n-btns{transition-delay:.26s}
   html.motion .chip.is-in:nth-child(2){transition-delay:.05s}
@@ -802,7 +808,8 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   .n-vis img{width:84px}
   .n-h1{font-size:1.5rem;margin:4px 0 4px}
   .n-lead{font-size:16px}
-  .n-price{font-size:.95rem}
+  .n-price{font-size:.9rem}
+  .n-fees{font-size:.8rem}
   .n-cm{margin-top:4px}
 }
 
@@ -838,7 +845,10 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         <span class="n-pill"><span class="n-dot"></span>Serving Washington DC, Maryland &amp; Virginia</span>
         <h1 class="n-h1">We assemble, <em>and set up.</em></h1>
         <p class="n-lead">Homes, offices, and events.</p>
-        <p class="n-price">Starting at $29.90 per hour, or a flat price per task.</p>
+        <div class="n-price-block">
+          <p class="n-price">Starting at $29.99 per hour, or a flat price per task.</p>
+          <p class="n-fees">No hidden fees</p>
+        </div>
         <div class="n-cm">
           <p class="n-open">Contact us anytime, 24 hours a day. We'll respond as soon as possible.</p>
           <svg class="n-sqi" viewBox="0 0 200 92" role="img" aria-label="Four friends standing together" xmlns="http://www.w3.org/2000/svg"><g><circle cx="28" cy="27" r="13" fill="#0D5450"/><path d="M8,90 V56 Q8,43 21,43 H35 Q48,43 48,56 V90 Z" fill="#0D5450"/><circle cx="76" cy="21" r="14" fill="#2DA093"/><path d="M55,90 V52 Q55,38 69,38 H83 Q97,38 97,52 V90 Z" fill="#2DA093"/><circle cx="124" cy="21" r="14" fill="#D9A566"/><path d="M103,90 V52 Q103,38 117,38 H131 Q145,38 145,52 V90 Z" fill="#D9A566"/><circle cx="172" cy="27" r="13" fill="#0A3F3C"/><path d="M152,90 V56 Q152,43 165,43 H179 Q192,43 192,56 V90 Z" fill="#0A3F3C"/></g></svg>
