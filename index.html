@@ -822,6 +822,7 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 .n-rate-main strong{font:800 1.2rem/1 Bricolage Grotesque,sans-serif;letter-spacing:-.02em;color:#0D3F3B}
 .n-rate-div{width:1px;height:22px;background:#D5E3DF;flex:none}
 .n-rate-sub{color:#3F5551;font-weight:650;font-size:.95rem;white-space:nowrap}
+.n-mob-sub{display:none}
 .n-fees{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border-radius:999px;background:#C9482F;color:#fff;font-weight:800;font-size:.82rem;line-height:1.2;white-space:nowrap}
 .n-fees svg{width:14px;height:14px;flex:none}
 .n-price-block .n-open{margin:8px 0 0;color:#3F5551;font-weight:600;font-size:.92rem;line-height:1.35}
@@ -833,11 +834,15 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   .n-h1{margin:6px 0 0}
   .n-lead{margin:6px 0 0;font-size:1rem;line-height:1.35}
   .n-price-block{margin-top:8px}
-  .n-rate{flex-direction:column;align-items:flex-start;gap:8px;width:100%;padding:12px 14px;border-radius:22px}
+  .n-rate{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main fees" "sub fees";align-items:center;column-gap:10px;row-gap:2px;width:100%;padding:14px 14px;border-radius:22px}
+  .n-rate-main{grid-area:main}
+  .n-rate-sub{grid-area:sub;padding-left:26px;font-size:.92rem;white-space:nowrap}
+  .n-fees{grid-area:fees;align-self:center}
   .n-rate-div{display:none}
-  .n-rate-main strong{font-size:1.15rem}
-  .n-rate-sub{font-size:.92rem;white-space:normal}
-  .n-fees{font-size:.8rem;padding:5px 9px}
+  .n-from,.n-desk-sub{display:none}
+  .n-mob-sub{display:inline}
+  .n-rate-main strong{font-size:1.35rem}
+  .n-fees{font-size:.8rem;padding:7px 10px}
   .n-price-block .n-open{margin-top:8px;font-size:.86rem;line-height:1.35}
   .n-btns{margin-top:10px}
   .n-hero{padding-bottom:16px}
@@ -888,9 +893,9 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         <p class="n-lead">Homes, offices, and events.</p>
         <div class="n-price-block">
           <div class="n-rate">
-            <span class="n-rate-main"><svg class="n-tag" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12.7 21.3a2 2 0 0 1-2.8 0L3 14.4V4h10.4l7.2 7.2a2 2 0 0 1 0 2.2z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><strong>From $29.99/hr</strong></span>
+            <span class="n-rate-main"><svg class="n-tag" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12.7 21.3a2 2 0 0 1-2.8 0L3 14.4V4h10.4l7.2 7.2a2 2 0 0 1 0 2.2z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><strong><span class="n-from">From </span>$29.99/hr</strong></span>
             <span class="n-rate-div" aria-hidden="true"></span>
-            <span class="n-rate-sub">per person or flat task</span>
+            <span class="n-rate-sub"><span class="n-desk-sub">per person or flat task</span><span class="n-mob-sub">per person · or flat task</span></span>
             <span class="n-rate-div" aria-hidden="true"></span>
             <span class="n-fees"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 9.5 17 19 7.5"/></svg>No hidden fees</span>
           </div>
