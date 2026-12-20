@@ -332,6 +332,16 @@ legend{padding:0;margin-bottom:8px}
 .privacy{font-size:.86rem;color:var(--muted);margin-top:10px}
 .thanks{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px 14px;color:var(--head);font-weight:600}
 .thanks span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
+#callback .step-ind{margin:0 0 4px;font-weight:700;color:var(--head);font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}
+#callback .form-step{display:grid;gap:16px;min-width:0}
+#callback .form-step[hidden]{display:none!important}
+#callback .step-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+#callback .step-nav.solo{grid-template-columns:1fr}
+#callback .step-nav .btn{width:100%;margin-top:0;min-width:0;white-space:normal}
+#callback .step-nav .btn[hidden]{display:none!important}
+@media (max-width:420px){
+  #callback .step-nav{grid-template-columns:1fr}
+}
 
 /* inner page sections */
 .sec .in{padding-block:clamp(44px,6.5vw,80px)}
@@ -872,25 +882,34 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         <p class="qa-or"><span>or send a request below</span></p>
       </div>
       <form class="form" id="callback" novalidate>
+        <p class="step-ind" id="step-ind" aria-live="polite">Step 1 of 4</p>
         <div class="fields">
-          <div class="two">
-            <label><span class="flabel">Your name <span class="req">*</span></span><input name="name" autocomplete="name" required></label>
-            <label><span class="flabel">Phone number <span class="req">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
-          </div>
-          <div class="two">
-            <label><span class="flabel">Email <small>(optional)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-            <label><span class="flabel">ZIP code or city <small>(optional)</small></span><input name="location" autocomplete="postal-code" placeholder="e.g. 20001"></label>
-          </div>
-          <label><span class="flabel">What do you need? <small>(optional)</small></span>
+          <div class="form-step" data-step="1">
+            <label><span class="flabel">What do you need? <small>(optional)</small></span>
               <select name="service">
                 <option value="">Choose a service</option>
                 <option>Moving help</option><option>Packing</option><option>Furniture assembly</option><option>Backyard &amp; outdoor assembly</option><option>TV mounting</option><option>Office or event setup</option><option>More than one service</option>
               </select>
             </label>
-          <label><span class="flabel">Preferred date <small>(optional)</small></span><input name="date" type="date"></label>
-          <label><span class="flabel">Message <small>(optional)</small></span><textarea name="note" rows="3" placeholder="Size of home or event, how many items, access, anything we should know"></textarea></label>
+            <label><span class="flabel">Preferred date <small>(optional)</small></span><input name="date" type="date"></label>
+          </div>
+          <div class="form-step" data-step="2" hidden>
+            <label><span class="flabel">ZIP code or city <small>(optional)</small></span><input name="location" autocomplete="postal-code" placeholder="e.g. 20001"></label>
+            <label><span class="flabel">Message <small>(optional)</small></span><textarea name="note" rows="3" placeholder="Size of home or event, how many items, access, anything we should know"></textarea></label>
+          </div>
+          <div class="form-step" data-step="3" hidden>
+            <label><span class="flabel">Your name <span class="req">*</span></span><input name="name" autocomplete="name" required></label>
+            <label><span class="flabel">Phone number <span class="req">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
+          </div>
+          <div class="form-step" data-step="4" hidden>
+            <label><span class="flabel">Email <small>(optional)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+            <button class="btn btn-main" type="submit">Send request</button>
+          </div>
           <p class="err" id="err" role="alert" hidden></p>
-          <button class="btn btn-main" type="submit">Send request</button>
+          <div class="step-nav solo" id="step-nav">
+            <button class="btn btn-line" type="button" id="step-back" hidden>Back</button>
+            <button class="btn btn-main" type="button" id="step-next">Next</button>
+          </div>
         </div>
         <p class="thanks" id="thanks" role="status" hidden>Thank you! We will contact you soon.</p>
       </form>
@@ -950,14 +969,66 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   /* form */
   function mapSvc(v){var m={'Office move':'Moving help','Trade-show booth':'Office or event setup','Event setup':'Office or event setup','Office furniture assembly':'Furniture assembly'};return m[v]||v;}
   var f=document.getElementById('callback'), err=document.getElementById('err');
+  var step=1, total=4;
+  var stepEls=f.querySelectorAll('.form-step');
+  var backBtn=document.getElementById('step-back');
+  var nextBtn=document.getElementById('step-next');
+  var stepNav=document.getElementById('step-nav');
+  var stepInd=document.getElementById('step-ind');
+  function showStep(n, focusField){
+    step=n;
+    stepEls.forEach(function(s){s.hidden=Number(s.getAttribute('data-step'))!==step;});
+    stepInd.textContent='Step '+step+' of '+total;
+    backBtn.hidden=step===1;
+    nextBtn.hidden=step===total;
+    stepNav.classList.toggle('solo', step===1 || step===total);
+    stepNav.hidden=false;
+    if(focusField){
+      var first=f.querySelector('.form-step[data-step="'+step+'"] input, .form-step[data-step="'+step+'"] select, .form-step[data-step="'+step+'"] textarea');
+      if(first) first.focus();
+    }
+  }
+  function checkContact(){
+    var first=null, msgs=[];
+    function check(el,bad,msg){el.setAttribute('aria-invalid',bad?'true':'false');if(bad){msgs.push(msg);if(!first)first=el;}}
+    check(f.elements.name,f.elements.name.value.trim()==='','Please add your name.');
+    check(f.elements.phone,f.elements.phone.value.replace(/\D/g,'').length<10,'Please add a 10-digit phone number.');
+    if(first){
+      showStep(3,false);
+      err.hidden=false;
+      err.textContent=msgs.join(' ');
+      first.focus();
+      document.getElementById('thanks').hidden=true;
+      return false;
+    }
+    return true;
+  }
+  nextBtn.addEventListener('click',function(){
+    err.hidden=true;
+    if(step===3 && !checkContact()) return;
+    if(step<total) showStep(step+1,true);
+  });
+  backBtn.addEventListener('click',function(){
+    err.hidden=true;
+    if(step>1) showStep(step-1,true);
+  });
+  f.addEventListener('keydown',function(e){
+    if(e.key!=='Enter' || e.target.tagName==='TEXTAREA' || step===total) return;
+    e.preventDefault();
+    nextBtn.click();
+  });
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    if(step!==total){nextBtn.click();return;}
     var first=null, msgs=[], email=f.elements.email.value.trim();
     function check(el,bad,msg){el.setAttribute('aria-invalid',bad?'true':'false');if(bad){msgs.push(msg);if(!first)first=el;}}
     check(f.elements.name,f.elements.name.value.trim()==='','Please add your name.');
     check(f.elements.phone,f.elements.phone.value.replace(/\D/g,'').length<10,'Please add a 10-digit phone number.');
     check(f.elements.email,email!==''&&!/^\S+@\S+\.\S+$/.test(email),'Please check your email address.');
-    if(first){err.textContent=msgs.join(' ');err.hidden=false;first.focus();document.getElementById('thanks').hidden=true;return;}
+    if(first){
+      if(first===f.elements.name||first===f.elements.phone) showStep(3,false);
+      err.textContent=msgs.join(' ');err.hidden=false;first.focus();document.getElementById('thanks').hidden=true;return;
+    }
     err.hidden=true;
     var btn=f.querySelector('button[type="submit"]'), th=document.getElementById('thanks');
     btn.disabled=true; btn.textContent='Sending...';
@@ -978,12 +1049,13 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         return r.json().catch(function(){return {};});
       })
       .then(function(j){
-        if(j){f.reset();th.firstChild.nodeValue='Thank you! We will contact you soon.';th.hidden=false;window.location.href='/thank-you';}
+        if(j){f.reset();showStep(1,false);th.firstChild.nodeValue='Thank you! We will contact you soon.';th.hidden=false;window.location.href='/thank-you';}
         else{throw new Error('fail');}
       })
       .catch(function(){err.textContent='Sorry, it did not send. Please call (202) 505-3133.';err.hidden=false;})
       .then(function(){btn.disabled=false;btn.textContent='Send request';});
   });
+  showStep(1,false);
 
   /* service qlinks preselect */
   document.querySelectorAll('[data-service]').forEach(function(a){
