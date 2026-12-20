@@ -332,6 +332,15 @@ legend{padding:0;margin-bottom:8px}
 .privacy{font-size:.86rem;color:var(--muted);margin-top:10px}
 .thanks{margin-top:12px;background:var(--tint);border-radius:12px;padding:12px 14px;color:var(--head);font-weight:600}
 .thanks span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:4px}
+#callback .form-step{display:grid;gap:16px;min-width:0}
+#callback .form-step[hidden]{display:none!important}
+#callback .step-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+#callback .step-nav.solo{grid-template-columns:1fr}
+#callback .step-nav .btn{width:100%;margin-top:0;min-width:0;white-space:normal}
+#callback .step-nav .btn[hidden]{display:none!important}
+@media (max-width:420px){
+  #callback .step-nav{grid-template-columns:1fr}
+}
 
 /* inner page sections */
 .sec .in{padding-block:clamp(44px,6.5vw,80px)}
@@ -497,6 +506,9 @@ footer .in{display:grid;gap:14px;padding-block:22px}
 .n-h1{font:800 clamp(34px,5vw,62px)/1.05 Bricolage Grotesque,sans-serif;letter-spacing:-.02em;margin:18px 0 14px;color:#0D3F3B}
 .n-h1 em{font-style:normal;color:#1F8F82;white-space:nowrap}.n-h1 b{display:block;color:#E4654F;white-space:nowrap}
 .n-lead{font:800 clamp(19px,2.3vw,25px)/1.25 Bricolage Grotesque,sans-serif;color:#0D3F3B}
+.n-price-block{margin:10px 0 0;max-width:28em}
+.n-price{margin:0;font-weight:700;font-size:.9rem;line-height:1.35;color:#0D5450}
+.n-fees{margin:3px 0 0;font-weight:600;font-size:.8rem;line-height:1.3;color:var(--muted)}
 .n-chk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-weight:700;font-size:16px;color:#2B4743}.n-chk span{display:flex;align-items:center;gap:6px;white-space:nowrap}.n-chk svg{color:#1F8F82;flex:none}
 .n-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .n-b1,.n-b2{padding:15px 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}.n-b1{background:#0D5450;color:#fff;box-shadow:0 10px 24px rgba(13,84,80,.25)}.n-b2{border:2px solid #0D5450;color:#0D5450}
@@ -581,9 +593,12 @@ footer .in{display:grid;gap:14px;padding-block:22px}
 
 @media(max-width:820px){
 .n-hero{padding:26px 18px 96px}
-.n-in{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"pill pill" "h1 h1" "vis lead" "vis chk" "btns btns";gap:0 14px}
+.n-in{grid-template-columns:minmax(0,1fr) 48px;grid-template-areas:"pill vis" "h1 h1" "lead lead" "price price" "chk chk" "btns btns";gap:6px 8px}
 .n-txt{display:contents}.n-pill{grid-area:pill;justify-self:start}.n-h1{grid-area:h1;margin:14px 0 14px}
 .n-lead{grid-area:lead;align-self:end;font-size:18px}.n-cm{grid-area:chk;margin-top:8px;align-self:start;justify-content:space-between;gap:8px}.n-chk{flex-direction:column;gap:5px;font-size:15px}.n-sqi{height:44px}
+.n-price-block{grid-area:price;margin-top:12px}
+.n-price{font-size:.9rem}
+.n-fees{font-size:.8rem}
 .n-vis{grid-area:vis;align-self:center}.n-vis img{width:104px}.n-vis:before{width:130%}
 .n-btns{grid-area:btns;margin-top:20px}.n-b1,.n-b2{flex:1;text-align:center;padding:14px 10px;font-size:16px}
 .n-svc{margin-top:-58px;padding:0 16px}.n-sg{grid-template-columns:1fr;gap:12px}
@@ -659,6 +674,9 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   .n-hero{padding:12px 14px 14px}
   .n-h1{margin:8px 0 4px;font-size:1.85rem}
   .n-lead{font-size:16px}
+  .n-price-block{margin-top:10px}
+  .n-price{font-size:.9rem}
+  .n-fees{font-size:.8rem}
   .n-pill{font-size:12.5px;padding:5px 10px;line-height:1.25}
   .n-cm{margin-top:4px}
   .n-btns{margin-top:12px}
@@ -686,6 +704,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   html.motion .n-hero .n-pill,
   html.motion .n-hero .n-h1,
   html.motion .n-hero .n-lead,
+  html.motion .n-hero .n-price-block,
   html.motion .n-hero .n-cm,
   html.motion .n-hero .n-btns,
   html.motion .n-svc h2,
@@ -701,6 +720,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   html.motion .n-hero.ready .n-pill,
   html.motion .n-hero.ready .n-h1,
   html.motion .n-hero.ready .n-lead,
+  html.motion .n-hero.ready .n-price-block,
   html.motion .n-hero.ready .n-cm,
   html.motion .n-hero.ready .n-btns,
   html.motion .n-svc h2.is-in,
@@ -716,6 +736,7 @@ footer.nfoot small{color:#9FC4BD;font-size:.85rem;margin-top:4px}
   }
   html.motion .n-hero.ready .n-h1{transition-delay:.07s}
   html.motion .n-hero.ready .n-lead{transition-delay:.13s}
+  html.motion .n-hero.ready .n-price-block{transition-delay:.16s}
   html.motion .n-hero.ready .n-cm{transition-delay:.18s}
   html.motion .n-hero.ready .n-btns{transition-delay:.26s}
   html.motion .chip.is-in:nth-child(2){transition-delay:.05s}
@@ -781,12 +802,61 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 .n-vis img{width:min(100%,250px)}
 .n-sqi{height:40px}
 @media(max-width:820px){
-  .n-hero{padding:12px 14px 66px}
-  .n-in{grid-template-columns:86px minmax(0,1fr)}
-  .n-vis img{width:84px}
+  .n-hero{padding:12px 14px 16px}
+  .n-in{grid-template-columns:minmax(0,1fr) 48px}
+  .n-vis img{width:46px}
   .n-h1{font-size:1.5rem;margin:4px 0 4px}
   .n-lead{font-size:16px}
+  .n-price{font-size:.9rem}
+  .n-fees{font-size:.8rem}
   .n-cm{margin-top:4px}
+}
+
+/* hero: clearer separation and a distinct price */
+.n-h1{color:#0D3F3B}
+.n-lead{color:#3F5551;font-weight:700}
+.n-price-block{margin:10px 0 0;max-width:100%}
+.n-rate{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;padding:8px 10px 8px 14px;background:#fff;border:1px solid #E4EEEB;border-radius:999px;box-shadow:0 8px 20px rgba(13,63,59,.08)}
+.n-rate-main{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.n-tag{width:18px;height:18px;flex:none;color:#1F8F82}
+.n-rate-main strong{font:800 1.2rem/1 Bricolage Grotesque,sans-serif;letter-spacing:-.02em;color:#0D3F3B}
+.n-rate-div{width:1px;height:22px;background:#D5E3DF;flex:none}
+.n-rate-sub{color:#3F5551;font-weight:650;font-size:.95rem;white-space:nowrap}
+.n-mob-sub{display:none}
+.n-fees{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border-radius:999px;background:#C9482F;color:#fff;font-weight:800;font-size:.82rem;line-height:1.2;white-space:nowrap}
+.n-fees svg{width:14px;height:14px;flex:none}
+.n-price-block .n-open{margin:8px 0 0;color:#3F5551;font-weight:600;font-size:.92rem;line-height:1.35}
+.nfoot .n-sqi{height:26px;width:auto;flex:none;background:#F3FAF8;border-radius:8px;padding:3px 5px}
+.n-btns{margin-top:16px}
+@media(max-width:820px){
+  .n-in{gap:6px 8px;grid-template-columns:minmax(0,1fr) 48px;grid-template-areas:"pill vis" "h1 h1" "lead lead" "price price" "btns btns"}
+  .n-pill{justify-self:start;white-space:nowrap;max-width:100%;font-size:12px;padding:5px 8px;gap:6px}
+  .n-h1{margin:6px 0 0}
+  .n-lead{margin:6px 0 0;font-size:1rem;line-height:1.35}
+  .n-price-block{margin-top:8px}
+  .n-rate{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main fees" "sub fees";align-items:center;column-gap:10px;row-gap:2px;width:100%;padding:14px 14px;border-radius:22px}
+  .n-rate-main{grid-area:main}
+  .n-rate-sub{grid-area:sub;padding-left:26px;font-size:.92rem;white-space:nowrap}
+  .n-fees{grid-area:fees;align-self:center}
+  .n-rate-div{display:none}
+  .n-from,.n-desk-sub{display:none}
+  .n-mob-sub{display:inline}
+  .n-rate-main strong{font-size:1.35rem}
+  .n-fees{font-size:.8rem;padding:7px 10px}
+  .n-price-block .n-open{margin-top:8px;font-size:.86rem;line-height:1.35}
+  .n-btns{margin-top:10px}
+  .n-hero{padding-bottom:16px}
+  .n-svc{margin-top:10px}
+  .n-vis{grid-area:vis;align-self:center;margin-top:0}
+  .n-vis img{width:46px}
+  .how-mini{padding:8px 14px 0}
+  .how-mini h2,
+  .how-mini li{opacity:1;transform:none}
+  section.home-contact .in{padding-top:12px}
+}
+@media(max-width:340px){
+  .n-in{grid-template-areas:"pill pill" "h1 vis" "lead lead" "price price" "btns btns"}
+  .n-pill{grid-column:1 / -1;font-size:12px}
 }
 
 .hire-mini{max-width:1100px;margin:0 auto;padding:30px clamp(16px,5vw,64px) 10px}
@@ -821,9 +891,15 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         <span class="n-pill"><span class="n-dot"></span>Serving Washington DC, Maryland &amp; Virginia</span>
         <h1 class="n-h1">We assemble, <em>and set up.</em></h1>
         <p class="n-lead">Homes, offices, and events.</p>
-        <div class="n-cm">
-          <p class="n-open">Contact us anytime, 24 hours a day. We'll respond as soon as possible.</p>
-          <svg class="n-sqi" viewBox="0 0 200 92" role="img" aria-label="Four friends standing together" xmlns="http://www.w3.org/2000/svg"><g><circle cx="28" cy="27" r="13" fill="#0D5450"/><path d="M8,90 V56 Q8,43 21,43 H35 Q48,43 48,56 V90 Z" fill="#0D5450"/><circle cx="76" cy="21" r="14" fill="#2DA093"/><path d="M55,90 V52 Q55,38 69,38 H83 Q97,38 97,52 V90 Z" fill="#2DA093"/><circle cx="124" cy="21" r="14" fill="#D9A566"/><path d="M103,90 V52 Q103,38 117,38 H131 Q145,38 145,52 V90 Z" fill="#D9A566"/><circle cx="172" cy="27" r="13" fill="#0A3F3C"/><path d="M152,90 V56 Q152,43 165,43 H179 Q192,43 192,56 V90 Z" fill="#0A3F3C"/></g></svg>
+        <div class="n-price-block">
+          <div class="n-rate">
+            <span class="n-rate-main"><svg class="n-tag" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12.7 21.3a2 2 0 0 1-2.8 0L3 14.4V4h10.4l7.2 7.2a2 2 0 0 1 0 2.2z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><strong><span class="n-from">From </span>$29.99/hr</strong></span>
+            <span class="n-rate-div" aria-hidden="true"></span>
+            <span class="n-rate-sub"><span class="n-desk-sub">per person or flat task</span><span class="n-mob-sub">per person · or flat task</span></span>
+            <span class="n-rate-div" aria-hidden="true"></span>
+            <span class="n-fees"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5 9.5 17 19 7.5"/></svg>No hidden fees</span>
+          </div>
+          <p class="n-open">Contact us anytime. We'll respond soon.</p>
         </div>
         <div class="n-btns">
           <a class="n-b1" href="/#contact">Get a quote</a>
@@ -873,24 +949,28 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
       </div>
       <form class="form" id="callback" novalidate>
         <div class="fields">
-          <div class="two">
-            <label><span class="flabel">Your name <span class="req">*</span></span><input name="name" autocomplete="name" required></label>
-            <label><span class="flabel">Phone number <span class="req">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
-          </div>
-          <div class="two">
-            <label><span class="flabel">Email <small>(optional)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-            <label><span class="flabel">ZIP code or city <small>(optional)</small></span><input name="location" autocomplete="postal-code" placeholder="e.g. 20001"></label>
-          </div>
-          <label><span class="flabel">What do you need? <small>(optional)</small></span>
+          <div class="form-step" data-step="1">
+            <label><span class="flabel">What do you need?</span>
               <select name="service">
                 <option value="">Choose a service</option>
                 <option>Moving help</option><option>Packing</option><option>Furniture assembly</option><option>Backyard &amp; outdoor assembly</option><option>TV mounting</option><option>Office or event setup</option><option>More than one service</option>
               </select>
             </label>
-          <label><span class="flabel">Preferred date <small>(optional)</small></span><input name="date" type="date"></label>
-          <label><span class="flabel">Message <small>(optional)</small></span><textarea name="note" rows="3" placeholder="Size of home or event, how many items, access, anything we should know"></textarea></label>
+            <label><span class="flabel">Preferred date</span><input name="date" type="date"></label>
+            <label><span class="flabel">ZIP code or city</span><input name="location" autocomplete="postal-code" placeholder="e.g. 20001"></label>
+          </div>
+          <div class="form-step" data-step="2" hidden>
+            <label><span class="flabel">Your name <span class="req">*</span></span><input name="name" autocomplete="name" required></label>
+            <label><span class="flabel">Phone number <span class="req">*</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(202) 555-0123"></label>
+            <label><span class="flabel">Email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label><span class="flabel">Message</span><textarea name="note" rows="3" placeholder="Size of home or event, how many items, access, anything we should know"></textarea></label>
+            <button class="btn btn-main" type="submit">Send request</button>
+          </div>
           <p class="err" id="err" role="alert" hidden></p>
-          <button class="btn btn-main" type="submit">Send request</button>
+          <div class="step-nav solo" id="step-nav">
+            <button class="btn btn-line" type="button" id="step-back" hidden>Back</button>
+            <button class="btn btn-main" type="button" id="step-next">Next</button>
+          </div>
         </div>
         <p class="thanks" id="thanks" role="status" hidden>Thank you! We will contact you soon.</p>
       </form>
@@ -921,7 +1001,7 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
 
 <footer class="nfoot">
   <div class="in">
-    <div class="nf-brand"><img src="header-shield-v2.webp" alt="" width="160" height="191"><span>DMV Setup Squad</span></div>
+    <div class="nf-brand"><img src="header-shield-v2.webp" alt="" width="160" height="191"><span>DMV Setup Squad</span><svg class="n-sqi" viewBox="0 0 200 92" role="img" aria-label="Four friends standing together" xmlns="http://www.w3.org/2000/svg"><g><circle cx="28" cy="27" r="13" fill="#0D5450"/><path d="M8,90 V56 Q8,43 21,43 H35 Q48,43 48,56 V90 Z" fill="#0D5450"/><circle cx="76" cy="21" r="14" fill="#2DA093"/><path d="M55,90 V52 Q55,38 69,38 H83 Q97,38 97,52 V90 Z" fill="#2DA093"/><circle cx="124" cy="21" r="14" fill="#D9A566"/><path d="M103,90 V52 Q103,38 117,38 H131 Q145,38 145,52 V90 Z" fill="#D9A566"/><circle cx="172" cy="27" r="13" fill="#0A3F3C"/><path d="M152,90 V56 Q152,43 165,43 H179 Q192,43 192,56 V90 Z" fill="#0A3F3C"/></g></svg></div>
     <nav class="nf-links" aria-label="Footer">
       <a href="/#contact">Contact</a>
       <a href="/services">Services</a>
@@ -950,14 +1030,48 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
   /* form */
   function mapSvc(v){var m={'Office move':'Moving help','Trade-show booth':'Office or event setup','Event setup':'Office or event setup','Office furniture assembly':'Furniture assembly'};return m[v]||v;}
   var f=document.getElementById('callback'), err=document.getElementById('err');
+  var step=1, total=2;
+  var stepEls=f.querySelectorAll('.form-step');
+  var backBtn=document.getElementById('step-back');
+  var nextBtn=document.getElementById('step-next');
+  var stepNav=document.getElementById('step-nav');
+  function showStep(n, focusField){
+    step=n;
+    stepEls.forEach(function(s){s.hidden=Number(s.getAttribute('data-step'))!==step;});
+    backBtn.hidden=step===1;
+    nextBtn.hidden=step===total;
+    stepNav.classList.toggle('solo', step===1 || step===total);
+    stepNav.hidden=false;
+    if(focusField){
+      var first=f.querySelector('.form-step[data-step="'+step+'"] input, .form-step[data-step="'+step+'"] select, .form-step[data-step="'+step+'"] textarea');
+      if(first) first.focus();
+    }
+  }
+  nextBtn.addEventListener('click',function(){
+    err.hidden=true;
+    if(step<total) showStep(step+1,true);
+  });
+  backBtn.addEventListener('click',function(){
+    err.hidden=true;
+    if(step>1) showStep(step-1,true);
+  });
+  f.addEventListener('keydown',function(e){
+    if(e.key!=='Enter' || e.target.tagName==='TEXTAREA' || step===total) return;
+    e.preventDefault();
+    nextBtn.click();
+  });
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    if(step!==total){nextBtn.click();return;}
     var first=null, msgs=[], email=f.elements.email.value.trim();
     function check(el,bad,msg){el.setAttribute('aria-invalid',bad?'true':'false');if(bad){msgs.push(msg);if(!first)first=el;}}
     check(f.elements.name,f.elements.name.value.trim()==='','Please add your name.');
     check(f.elements.phone,f.elements.phone.value.replace(/\D/g,'').length<10,'Please add a 10-digit phone number.');
     check(f.elements.email,email!==''&&!/^\S+@\S+\.\S+$/.test(email),'Please check your email address.');
-    if(first){err.textContent=msgs.join(' ');err.hidden=false;first.focus();document.getElementById('thanks').hidden=true;return;}
+    if(first){
+      showStep(2,false);
+      err.textContent=msgs.join(' ');err.hidden=false;first.focus();document.getElementById('thanks').hidden=true;return;
+    }
     err.hidden=true;
     var btn=f.querySelector('button[type="submit"]'), th=document.getElementById('thanks');
     btn.disabled=true; btn.textContent='Sending...';
@@ -978,12 +1092,13 @@ textarea{width:100%;font:500 1rem var(--body);color:var(--text);background:var(-
         return r.json().catch(function(){return {};});
       })
       .then(function(j){
-        if(j){f.reset();th.firstChild.nodeValue='Thank you! We will contact you soon.';th.hidden=false;window.location.href='/thank-you';}
+        if(j){f.reset();showStep(1,false);th.firstChild.nodeValue='Thank you! We will contact you soon.';th.hidden=false;window.location.href='/thank-you';}
         else{throw new Error('fail');}
       })
       .catch(function(){err.textContent='Sorry, it did not send. Please call (202) 505-3133.';err.hidden=false;})
       .then(function(){btn.disabled=false;btn.textContent='Send request';});
   });
+  showStep(1,false);
 
   /* service qlinks preselect */
   document.querySelectorAll('[data-service]').forEach(function(a){
